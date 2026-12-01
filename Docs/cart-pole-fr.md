@@ -2,6 +2,9 @@
 
 Bienvenue sur cette documentation pour construire un Cart-Pole Swing-Up, basé sur une pendule inversé avec de l'Apprentissage par Renforcement (RL / Reinforcement Learning) ! 
 
+La pendule inversé (sur chariot ou non) est un problème classique dans les mathématiques appliquées et la physique non-linéaire.    
+
+
 > [!Note]
 > ⚠️ Ce projet est en cours de développement
 
@@ -18,7 +21,7 @@ Bienvenue sur cette documentation pour construire un Cart-Pole Swing-Up, basé s
 
 # Commencez
 
-Il consiste à maintenir une perche articulée à la verticale sur un chariot mobile en appliquant uniquement des forces horizontales (gauche ou droite) au chariot.
+Il consiste à maintenir une pendule à la verticale sur un chariot mobile en appliquant uniquement des forces horizontales (gauche ou droite) au chariot.
 
 <div align="center">
   <img src="/img/cart_pole2.gif" alt="Cart-Pole" />
@@ -27,6 +30,12 @@ Il consiste à maintenir une perche articulée à la verticale sur un chariot mo
 </div>
 
 Nous souhaitons swing-up (balancer du bas vers le haut) et stabiliser la pendule, en appliquant uniquement des forces horizontales, piloté via une IA, en utilisant du Reinforcement Learning. 
+
+L'idée est de pouvoir balancer naturellement et ainsi qu'une correction stabilisante s'applique, plusieurs itérations (de la part de l'ia) devront être prise en compte! Ainsi, l'ia sera récompensé si elle a fait une bonne action (bien stabilisé) et sera pénaliser si erreur, automatiquement, l'ia estime quelle action a la plus forte probabilité / espérance de mener à de bonnes récompenses au fil des essais.
+
+C'est le principe même fondamental de la Apprentisage par Renforcement, souvent écrit en anglais "Reinforcement Learning". 
+
+Je documenterai tout, n'ayez crainte ! Cette documentation exige une bonne connaisance en électronique et programmation. 
 
 # Hardware: 
 
@@ -45,3 +54,17 @@ Nous souhaitons swing-up (balancer du bas vers le haut) et stabiliser la pendule
 > [!Warning]
 > Si les liens sont inaccessible, référez-vous à Docs/bom-fr.md, pour plus d'informations à propos des composants.
 
+# Contexte : 
+
+Ce projet est très satisfaisant et agréable à regarder, et c'est cela qui m'a poussé à construire ce projet. J'ai bien galérer pour les équations et math appliqué (c'est pas de mon niveau d'étude)... Mais, on peux facilement résoudre ces problèmes avec nos outils d'aujourd'hui (Wikipédia, llm, reddit, youtube et site web...). 
+
+
+# Remerciements/Aides : 
+
+Merci Beaucoup à [KousheekC](https://www.instructables.com/member/KousheekC) pour son travail publié sur [instructables (lien vers le tuto)](https://www.instructables.com/Inverted-Pendulum-Control-Theory-and-Dynamics/).
+
+Merci à [Aidenswann](https://aidenswann.com/projects/cartpole).
+
+Merci à Benwiener de son blog : https://blog.benwiener.com/programming/2018/05/10/cart-pole.html.
+
+Merci à Wikipédia et à tous les créateurs des vidéos de ma playlist ["Cart-Pole"](https://youtube.com/playlist?list=PLXDPiFx3gLow&si=QsMpz0Lwcd2JL_Nh).
