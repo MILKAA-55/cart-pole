@@ -1,6 +1,6 @@
 # Cart-Pole | Documentation (Pour le construire)
 
-Bienvenue sur cette documentation pour construire un Cart-Pole Swing-Up, basé sur une pendule inversé avec de l'Apprentissage par Renforcement (RL / Reinforcement Learning) ! 
+Bienvenue sur cette documentation pour construire un Cart-Pole Swing-Up, basé sur une pendule inversé avec un contrôle classique !
 
 La pendule inversé (sur chariot ou non) est un problème classique dans les mathématiques appliquées et la physique non-linéaire.    
 
@@ -12,14 +12,14 @@ La pendule inversé (sur chariot ou non) est un problème classique dans les mat
 
 - [Pendule inversé / Inverted pendulum](https://en.wikipedia.org/wiki/Pendule_invers%C3%A9)
 
-- [Apprentissage par Renforcment / Reinforcement Learning](https://en.wikipedia.org/wiki/Reinforcement_learning)
-
 - [Cool mini-jeu "Can you balance this cartpole?" ](https://jeffjar.me/cartpole.html)
 
 - [Optionnel : playlist Youtube démonstration](https://youtube.com/playlist?list=PLXDPiFx3gLow&si=QsMpz0Lwcd2JL_Nh)
 
 
-# Commencez
+# Commencement 
+
+## Théorie : 
 
 Il consiste à maintenir une pendule à la verticale sur un chariot mobile en appliquant uniquement des forces horizontales (gauche ou droite) au chariot.
 
@@ -29,22 +29,28 @@ Il consiste à maintenir une pendule à la verticale sur un chariot mobile en ap
   <sub>GIF provennant de <a href="https://aidenswann.com/projects/cartpole">aidenswann.com</a></sub>
 </div>
 
-Nous souhaitons swing-up (balancer du bas vers le haut) et stabiliser la pendule, en appliquant uniquement des forces horizontales, piloté via une IA, en utilisant du Reinforcement Learning. 
+Nous souhaitons swing-up (balancer du bas vers le haut) et stabiliser la pendule, en appliquant uniquement des forces horizontales, piloté via une IA, en utilisant un contrôle classique. 
 
-L'idée est de pouvoir balancer naturellement et ainsi qu'une correction stabilisante s'applique, plusieurs itérations (de la part de l'ia) devront être prise en compte! Ainsi, l'ia sera récompensé si elle a fait une bonne action (bien stabilisé) et sera pénaliser si erreur, automatiquement, l'ia estime quelle action a la plus forte probabilité / espérance de mener à de bonnes récompenses au fil des essais.
+Le calcul sera exécuté sur ma machine, ordinateur personnel et relié avec un ESP32. 
 
-C'est le principe même fondamental de la Apprentisage par Renforcement, souvent écrit en anglais "Reinforcement Learning". 
+### Pourquoi, n'ai-je pas choisis un sytème en Reinforcement Learning?  
 
-Je documenterai tout, n'ayez crainte ! Cette documentation exige une bonne connaisance en électronique et programmation. 
+Le problème principal d'un entrainement en RL, c'est le temps d'itération : l'ia a besoin de dizaines, milliers (voire millions dans certains cas) d'itérations pour arriver sur une phase correctement stable. Cela est très couteux en temps,sonore et usages intensive (possiblement destructive) des pièces, mais également le fait de migrer une politique (algorihtme rl) vers un sytème embarqué entraîne forcément des erreurs inattendue. Mais, en revanche, c'est un système très cool, et surtout, le Reinforcement Learning est juste fascinant, magnifique. Mais pour ce genre d'application, je prèfere nettement mieux un système classique, même si c'est moins impressionant.  
+
+
+Pour ceux qui ne savent pas à quoi "contrôle classique" signifie, voici une explication : 
+
+Plutôt que d'apprendre par essais et erreurs avec un réseau de neurones (RL), le contrôle classique repose sur des lois mathématiques (souvent linéarisées) qui calculent une correction à chaque instant selon un écart mesuré. C'est rapide, prévisible. Cependant, une valeur réglage trop brusque ou des frottements/bruits peuvent provoquer des oscillations lors de la stabilisation du pendule.
+
 
 # Hardware: 
 
 ## Bom: 
 
 - Esp32 CH340C TYPE-C USB 
-- Motor: NEMA 17 (17HS8401S)
+- Moteur : NEMA 17 (17HS8401S)
 - Driver: TMC2209
-- AS5600 "XU- 101020692 Grove - 12-bit": Magnetic angle sensor, it continuously measures the exact 0 angle of the rod (of the pendulum) with respect to the vertical.
+- AS5600 "XU- 101020692 Grove - 12-bit": capteur d'angle magnétique, il mesure continuellement l'exact 0 angle de la pendule.
 
 
 > [!NOTE]
